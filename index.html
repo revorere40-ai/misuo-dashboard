@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميسيو | لوحة تحليل المبيعات والتسليم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#eef2f7; --card:#ffffff; --ink:#0e1a2b; --muted:#66788d; --line:#e3eaf3;
+    --accent:#12557f; --accent2:#149a8f; --gold:#c9922f; --bad:#c25b5b; --soft:#f6f9fc;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:"Tajawal","Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; font-size:15px; line-height:1.6;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:22px 20px 40px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{
+    width:52px;height:52px;border-radius:14px;flex:0 0 52px;
+    background:linear-gradient(140deg,var(--accent),var(--accent2));
+    color:#fff;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(18,85,127,.22)
+  }
+  h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.2px}
+  .sub{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .badge{
+    background:#fff;border:1px solid var(--line);color:var(--accent);
+    padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;white-space:nowrap
+  }
+  .filters{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;
+    display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(16,32,54,.04)
+  }
+  .field{display:flex;flex-direction:column;gap:5px;min-width:132px}
+  .field label{font-size:11.5px;color:var(--muted);font-weight:700}
+  select{
+    appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%2366788d' stroke-width='1.6' stroke-linecap='round'/></svg>") no-repeat left 10px center;
+    border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 30px;font-family:inherit;font-size:13.5px;color:var(--ink);font-weight:600;cursor:pointer
+  }
+  select:focus{outline:2px solid rgba(20,154,143,.35);outline-offset:1px}
+  .reset{
+    margin-inline-start:auto;background:var(--soft);border:1px solid var(--line);border-radius:10px;
+    padding:9px 16px;font-family:inherit;font-size:13px;font-weight:700;color:var(--accent);cursor:pointer
+  }
+  .reset:hover{background:#eef4f9}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+  .kpi{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;
+    box-shadow:0 1px 2px rgba(16,32,54,.04);position:relative;overflow:hidden
+  }
+  .kpi:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--accent);opacity:.85}
+  .kpi.teal:before{background:var(--accent2)} .kpi.gold:before{background:var(--gold)} .kpi.bad:before{background:var(--bad)}
+  .kpi .k-label{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .kpi .k-value{font-size:23px;font-weight:800;letter-spacing:-.4px;line-height:1.15;direction:ltr;text-align:right}
+  .kpi .k-value span{font-size:13px;font-weight:700;color:var(--muted);margin-inline-start:3px}
+  .kpi .k-note{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;align-items:start}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px 12px;
+    box-shadow:0 1px 2px rgba(16,32,54,.04);display:flex;flex-direction:column
+  }
+  .card h2{font-size:14.5px;margin:0;font-weight:800}
+  .card .cap{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
+  .card .insight{font-size:12px;color:var(--accent);font-weight:700;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+  .span12{grid-column:span 12} .span6{grid-column:span 6} .span4{grid-column:span 4} .span8{grid-column:span 8} .span3{grid-column:span 3}
+  svg.chart{width:100%;height:auto;display:block;overflow:visible}
+  svg text{font-family:"Tajawal","Noto Kufi Arabic",Tahoma,Arial,sans-serif;direction:ltr}
+  .lbl{font-size:12px;fill:#3d4f63;font-weight:600}
+  .val{font-size:11.5px;fill:#12557f;font-weight:700;direction:ltr}
+  .axis{font-size:10.5px;fill:#8a9aab}
+  .gridline{stroke:#eef2f7;stroke-width:1}
+  .donut-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+  .donut-wrap svg.chart{max-width:236px;flex:0 0 auto}
+  .legend{list-style:none;margin:0;padding:0;font-size:12px;min-width:130px;flex:1}
+  .legend li{display:flex;align-items:center;gap:7px;padding:2.5px 0;color:#3d4f63}
+  .legend .dot{width:9px;height:9px;border-radius:3px;flex:0 0 9px}
+  .legend .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .legend .vv{font-weight:700;color:var(--ink);direction:ltr}
+  .legend .pc{color:var(--muted);font-size:11px;min-width:38px;text-align:left;direction:ltr}
+  .statrow{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .statrow:last-child{border-bottom:0}
+  .statrow b{font-weight:800;direction:ltr;unicode-bidi:plaintext}
+  footer{margin-top:18px;color:var(--muted);font-size:11.5px;text-align:center}
+  @media (max-width:1080px){.kpis{grid-template-columns:repeat(3,1fr)}.span6,.span8,.span4,.span3{grid-column:span 12}}
+  @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">م</div>
+      <div>
+        <h1>ميسيو | لوحة تحليل المبيعات والتسليم</h1>
+        <p class="sub">أداء الطلبات والمنتجات والمنصات ومحافظات التوصيل · <span id="period"></span></p>
+      </div>
+    </div>
+    <div class="badge">أرقام مجمّعة — بدون أسماء أو عناوين</div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card span12">
+      <h2>اتجاه الطلبات والمبيعات شهريًا</h2>
+      <div class="cap">الأعمدة: عدد الطلبات · الخط: إجمالي المبيعات (ج.م)</div>
+      <div id="c-trend"></div>
+      <div class="insight" id="i-trend"></div>
+    </div>
+
+    <div class="card span6">
+      <h2>المبيعات حسب منصة البيع</h2>
+      <div class="cap">إجمالي قيمة المبيعات لكل منصة</div>
+      <div id="c-platform"></div>
+      <div class="insight" id="i-platform"></div>
+    </div>
+
+    <div class="card span6">
+      <h2>الطلبات حسب المحافظة</h2>
+      <div class="cap">عدد الطلبات وقيمتها لكل محافظة</div>
+      <div id="c-gov"></div>
+      <div class="insight" id="i-gov"></div>
+    </div>
+
+    <div class="card span4">
+      <h2>توزيع المبيعات حسب الصنف</h2>
+      <div class="cap">حصة كل صنف من إجمالي المبيعات</div>
+      <div class="donut-wrap" id="c-cat"></div>
+      <div class="insight" id="i-cat"></div>
+    </div>
+
+    <div class="card span4">
+      <h2>طرق الدفع</h2>
+      <div class="cap">حصة كل طريقة دفع من عدد الطلبات</div>
+      <div class="donut-wrap" id="c-pay"></div>
+      <div class="insight" id="i-pay"></div>
+    </div>
+
+    <div class="card span4">
+      <h2>حالة الطلبات</h2>
+      <div class="cap">توزيع الطلبات على حالات التسليم</div>
+      <div id="c-status"></div>
+      <div id="s-status" style="margin-top:6px"></div>
+      <div class="insight" id="i-status"></div>
+    </div>
+
+    <div class="card span6">
+      <h2>الالتزام بموعد التسليم</h2>
+      <div class="cap">الطلبات المسلّمة في الموعد مقابل المتأخرة</div>
+      <div class="donut-wrap" id="c-ontime"></div>
+      <div class="insight" id="i-ontime"></div>
+    </div>
+
+    <div class="card span6">
+      <h2>مدة التسليم الفعلية مقابل المتوقعة</h2>
+      <div class="cap">متوسط عدد الأيام من الطلب حتى التسليم</div>
+      <div id="c-days"></div>
+      <div id="s-days" style="margin-top:6px"></div>
+      <div class="insight" id="i-days"></div>
+    </div>
+
+    <div class="card span6">
+      <h2>اللون الأكثر طلبًا (لون المعدن)</h2>
+      <div class="cap">عدد الطلبات لكل لون</div>
+      <div id="c-color"></div>
+      <div id="s-color" style="margin-top:6px"></div>
+      <div class="insight" id="i-color"></div>
+    </div>
+
+    <div class="card span6">
+      <h2>العملاء والجهة المنفذة للتسليم</h2>
+      <div class="cap">أفراد مقابل شركات، ومن ينفّذ التوصيل</div>
+      <div id="c-ctype"></div>
+      <div class="insight" id="i-ctype"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span id="foot"></span>
+  </footer>
+</div>
+
+<script>
+const D = {"cube": [["2024-07", "هومزمارت", "الإسكندرية", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "شركة شحن", "اسود", 1, 10160.0, 0.0, 1, 14.0, 1], ["2024-07", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "شركة شحن", "ابيض", 1, 10160.0, 0.0, 1, 14.0, 1], ["2024-07", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "ازرق", 1, 11455.0, 0.0, 1, 0.0, 0], ["2024-08", "تاكى", "القاهرة", "كاش", "ركنة", "افراد", "تم التسليم", "متاخر", "غير محدد", "غير محدد", 1, 22000.0, 13.0, 1, 29.0, 1], ["2024-08", "تاكى", "القاهرة", "كاش", "كنبة", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "غير محدد", 1, 6000.0, 21.0, 1, 23.0, 1], ["2024-08", "شيك هومز", "غير محدد", "مسبق الدفع", "كنبة", "افراد", "تم التسليم", "متاخر", "شركة شحن", "رمادى", 1, 14550.0, 20.0, 1, 22.0, 1], ["2024-08", "فيسبوك", "القاهرة", "كاش", "كنبة", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "رمادى", 1, 12000.0, 3.0, 1, 2.0, 1], ["2024-08", "هومزمارت", "البحر الأحمر", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "غير محدد", 1, 8642.0, 13.0, 1, 2.0, 1], ["2024-08", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "شركة شحن", "ابيض", 1, 7228.0, 9.0, 1, 16.0, 1], ["2024-08", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "رمادى", 1, 12833.0, 15.0, 1, 0.0, 0], ["2024-09", "اوسكار ريتن", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 6180.0, 13.0, 1, 12.0, 1], ["2024-09", "اوسكار ريتن", "القليوبية", "حساب شركه", "سرير", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 1, 4020.0, 13.0, 1, 13.0, 1], ["2024-09", "اوسكار ريتن", "القليوبية", "حساب شركه", "سرير", "شركات", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 2, 9094.0, 23.0, 2, 31.0, 2], ["2024-09", "اوسكار ريتن", "القليوبية", "مسبق الدفع", "سرير", "شركات", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 4020.0, 9.0, 1, 10.0, 1], ["2024-09", "تاكى", "القاهرة", "حساب شركه", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 6250.0, 15.0, 1, 24.0, 1], ["2024-09", "تاكى", "القاهرة", "كاش", "كرسى", "شركات", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "غير محدد", 1, 9300.0, 11.0, 1, 13.0, 1], ["2024-09", "شيك هومز", "القاهرة", "مسبق الدفع", "كنبة", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "نبيتى", 1, 14950.0, 18.0, 1, 17.0, 1], ["2024-09", "شيك هومز", "غير محدد", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 1, 9208.0, 18.0, 1, 20.0, 1], ["2024-09", "شيك هومز", "غير محدد", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 9208.0, 18.0, 1, 20.0, 1], ["2024-09", "شيك هومز", "غير محدد", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 1, 9208.0, 18.0, 1, 0.0, 0], ["2024-09", "شيك هومز", "غير محدد", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 1, 7433.0, 21.0, 1, 22.0, 1], ["2024-09", "فيسبوك", "الجيزة", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 1, 9450.0, 14.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "أسيوط", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "رمادى", 1, 12999.0, 67.0, 1, 33.0, 1], ["2024-09", "هومزمارت", "البحر الأحمر", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "شركة شحن", "ابيض", 1, 10999.0, 17.0, 1, 33.0, 1], ["2024-09", "هومزمارت", "البحر الأحمر", "مسبق الدفع", "كنبة", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 1, 21999.0, 67.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "الجيزة", "كاش", "ترابيزه", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "غير محدد", 1, 8349.0, 45.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "الجيزة", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 11949.0, 17.0, 1, 20.0, 1], ["2024-09", "هومزمارت", "الجيزة", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "ابيض", 1, 7295.0, 9.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "الجيزة", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "غير محدد", 1, 8349.0, 32.0, 1, 37.0, 1], ["2024-09", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 2, 21216.0, 90.0, 2, 62.0, 2], ["2024-09", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "شركة شحن", "اسود", 1, 9399.0, 11.0, 1, 17.0, 1], ["2024-09", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 2, 21986.0, 25.0, 2, 44.0, 2], ["2024-09", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "بنفسجى", 1, 13849.0, 17.0, 1, 37.0, 1], ["2024-09", "هومزمارت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "رمادى", 1, 12999.0, 13.0, 1, 18.0, 1], ["2024-09", "هومزمارت", "السويس", "كاش", "ترابيزه", "افراد", "تم التسليم", "متاخر", "شركة شحن", "غير محدد", 1, 7849.0, 44.0, 1, 59.0, 1], ["2024-09", "هومزمارت", "السويس", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "شركة شحن", "ازرق", 1, 13099.0, 17.0, 1, 20.0, 1], ["2024-09", "هومزمارت", "السويس", "مسبق الدفع", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 1, 9399.0, 8.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "القاهرة", "كاش", "ترابيزه", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "غير محدد", 1, 7849.0, 14.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "ابيض", 1, 10499.0, 15.0, 1, 7.0, 1], ["2024-09", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 1, 8943.0, 45.0, 1, 14.0, 1], ["2024-09", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "ابيض", 1, 11199.0, 14.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "غير محدد", 1, 8349.0, 45.0, 1, 35.0, 1], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "متاخر", "شركة شحن", "غير محدد", 1, 8349.0, 8.0, 1, 10.0, 1], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "غير محدد", 1, 7849.0, 45.0, 1, 46.0, 1], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "ترابيزه", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "غير محدد", 1, 8849.0, 43.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "ترابيزه", "افراد", "مرتجع", "متاخر", "شركة شحن", "غير محدد", 1, 7849.0, 12.0, 1, 21.0, 1], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "رمادى", 1, 12399.0, 67.0, 1, 17.0, 1], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 3, 32985.0, 178.0, 3, 92.0, 3], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 2, 24586.0, 27.0, 2, 35.0, 2], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 2, 24709.0, 30.0, 2, 41.0, 2], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "دهبي", 1, 9528.0, 13.0, 1, 20.0, 1], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "غير محدد", "فى الموعد", "غير محدد", "اسود", 1, 5999.0, 17.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "ابيض", 1, 17886.0, 45.0, 1, 0.0, 0], ["2024-09", "هومزمارت", "القاهرة", "مسبق الدفع", "كنبة", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 3, 65997.0, 150.0, 3, 59.0, 2], ["2024-09", "هومزمارت", "القليوبية", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "غير محدد", 1, 10319.0, 45.0, 1, 35.0, 1], ["2024-10", "السويس", "السويس", "غير محدد", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 4600.0, 8.0, 1, 8.0, 1], ["2024-10", "السويس", "السويس", "غير محدد", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ملون", 1, 8544.91, 8.0, 1, 8.0, 1], ["2024-10", "السويس", "السويس", "غير محدد", "شيزلونج", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 10000.0, 8.0, 1, 8.0, 1], ["2024-10", "السويس", "السويس", "غير محدد", "كنبة", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 10000.0, 8.0, 1, 8.0, 1], ["2024-10", "اوسكار ريتن", "القاهرة", "حساب شركه", "سرير", "شركات", "فشل التسليم", "فى الموعد", "غير محدد", "الوان", 1, 8544.91, 0.0, 1, 0.0, 0], ["2024-10", "شيك هومز", "الجيزة", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "الوان", 1, 12777.5, 21.0, 1, 27.0, 1], ["2024-10", "شيك هومز", "الجيزة", "مسبق الدفع", "كنبة", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 14550.0, 22.0, 1, 8.0, 1], ["2024-10", "شيك هومز", "القاهرة", "مسبق الدفع", "كنبة", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 14550.0, 21.0, 1, 22.0, 1], ["2024-10", "شيك هومز", "غير محدد", "كاش", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 1, 10045.0, 21.0, 1, 0.0, 0], ["2024-10", "شيك هومز", "غير محدد", "كاش", "كنبة", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 14550.0, 21.0, 1, 23.0, 1], ["2024-10", "شيك هومز", "غير محدد", "مسبق الدفع", "كنبة", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 15516.0, 21.0, 1, 6.0, 1], ["2024-10", "منزلى", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "نبيتى", 1, 5135.0, 28.0, 1, 25.0, 1], ["2024-10", "هومزمارت", "الإسكندرية", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "شركة شحن", "بينك", 1, 12899.0, 66.0, 1, 47.0, 1], ["2024-10", "هومزمارت", "الجيزة", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 1, 8943.0, 24.0, 1, 28.0, 1], ["2024-10", "هومزمارت", "الجيزة", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 11649.0, 15.0, 1, 23.0, 1], ["2024-10", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "بينك", 1, 12899.0, 65.0, 1, 20.0, 1], ["2024-10", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "غير محدد", "فى الموعد", "غير محدد", "اسود", 1, 8899.0, 45.0, 1, 0.0, 0], ["2024-10", "هومزمارت", "القاهرة", "كاش", "سرير", "شركات", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 2, 9800.0, 28.0, 2, 48.0, 2], ["2024-10", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 1, 10499.0, 64.0, 1, 5.0, 1], ["2024-11", "اوسكار ريتن", "القليوبية", "حساب شركه", "سرير", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 5766.0, 14.0, 1, 13.0, 1], ["2024-11", "اوسكار ريتن", "القليوبية", "حساب شركه", "سرير", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "رمادى", 1, 6376.0, 13.0, 1, 11.0, 1], ["2024-11", "اوسكار ريتن", "غير محدد", "حساب شركه", "سرير", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 5294.0, 13.0, 1, 11.0, 1], ["2024-11", "تاكى", "القاهرة", "حساب شركه", "سرير", "افراد", "غير محدد", "فى الموعد", "غير محدد", "اسود", 1, 5100.0, 24.0, 1, 0.0, 0], ["2024-11", "تاكى", "القاهرة", "كاش", "كنبة", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "غير محدد", 1, 6000.0, 16.0, 1, 1.0, 1], ["2024-11", "شيك هومز", "القاهرة", "مسبق الدفع", "كنبة", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 15872.0, 25.0, 1, 6.0, 1], ["2024-11", "فيسبوك", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "دهبي", 1, 5700.0, 10.0, 1, 5.0, 1], ["2024-11", "كيمت", "الجيزة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 1, 7396.0, 11.0, 1, 9.0, 1], ["2024-11", "منزلى", "القاهرة", "حساب شركه", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 1, 4520.0, 12.0, 1, 11.0, 1], ["2024-11", "هومزمارت", "الإسكندرية", "مسبق الدفع", "ترابيزه", "افراد", "تم التسليم", "متاخر", "شركة شحن", "غير محدد", 1, 8449.0, 13.0, 1, 26.0, 1], ["2024-11", "هومزمارت", "الإسكندرية", "مسبق الدفع", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 1, 14905.0, 16.0, 1, 0.0, 0], ["2024-11", "هومزمارت", "الجيزة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 13439.0, 15.0, 1, 6.0, 1], ["2024-11", "هومزمارت", "السويس", "مسبق الدفع", "ترابيزه", "افراد", "غير محدد", "فى الموعد", "غير محدد", "اسود", 1, 9029.0, 12.0, 1, 0.0, 0], ["2024-11", "هومزمارت", "القاهرة", "كاش", "ترابيزه", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 1, 10249.0, 13.0, 1, 22.0, 1], ["2024-11", "هومزمارت", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "رمادى", 1, 10885.0, 11.0, 1, 16.0, 1], ["2024-11", "هومزمارت", "القاهرة", "مسبق الدفع", "ترابيزه", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "اسود", 2, 19278.0, 24.0, 2, 0.0, 0], ["2024-11", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ابيض", 1, 12919.0, 16.0, 1, 13.0, 1], ["2024-11", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "ابيض", 1, 12099.0, 15.0, 1, 16.0, 1], ["2024-11", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "بنفسجى", 1, 11395.0, 12.0, 1, 15.0, 1], ["2024-12", "اوسكار ريتن", "القليوبية", "حساب شركه", "سرير", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "ازرق", 1, 5217.0, 13.0, 1, 9.0, 1], ["2024-12", "شيك هومز", "القاهرة", "حساب شركه", "كنبة", "شركات", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 8700.0, 22.0, 1, 15.0, 1], ["2024-12", "شيك هومز", "القاهرة", "كاش", "سرير", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 10445.0, 22.0, 1, 3.0, 1], ["2024-12", "هومزمارت", "الجيزة", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 13099.0, 16.0, 1, 17.0, 1], ["2024-12", "هومزمارت", "القاهرة", "كاش", "ترابيزه", "افراد", "تم التسليم", "فى الموعد", "فريق التوصيل الداخلي", "اسود", 1, 11199.0, 12.0, 1, 7.0, 1], ["2024-12", "هومزمارت", "القاهرة", "مسبق الدفع", "سرير", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "ابيض", 1, 12099.0, 15.0, 1, 0.0, 0], ["2024-12", "هومزمارت", "القليوبية", "كاش", "سرير", "افراد", "تم التسليم", "متاخر", "فريق التوصيل الداخلي", "اسود", 1, 10249.0, 10.0, 1, 15.0, 1], ["غير محدد", "تاكى", "القاهرة", "كاش", "كنبة", "افراد", "فشل التسليم", "فى الموعد", "غير محدد", "غير محدد", 1, 16000.0, 0.0, 1, 0.0, 0]], "months": [{"key": "2024-07", "label": "يوليو 24"}, {"key": "2024-08", "label": "أغسطس 24"}, {"key": "2024-09", "label": "سبتمبر 24"}, {"key": "2024-10", "label": "أكتوبر 24"}, {"key": "2024-11", "label": "نوفمبر 24"}, {"key": "2024-12", "label": "ديسمبر 24"}, {"key": "غير محدد", "label": "غير محدد"}], "meta": {"orders": 112, "sales": 1165307.32, "customers": 76, "from": "يوليو 2024", "to": "ديسمبر 2024", "generated": "ديسمبر 2026"}};
+const IX = {m:0,p:1,g:2,pay:3,cat:4,ct:5,st:6,ot:7,party:8,color:9,o:10,s:11,eS:12,eN:13,aS:14,aN:15};
+const DIMS = [
+  {k:'m', i:IX.m, label:'الشهر'},
+  {k:'p', i:IX.p, label:'منصة البيع'},
+  {k:'g', i:IX.g, label:'المحافظة'},
+  {k:'pay', i:IX.pay, label:'طريقة الدفع'},
+  {k:'cat', i:IX.cat, label:'الصنف'},
+  {k:'ct', i:IX.ct, label:'نوع العميل'}
+];
+const state = {m:'all',p:'all',g:'all',pay:'all',cat:'all',ct:'all'};
+const PALETTE = ['#12557f','#149a8f','#c9922f','#7a6fb0','#c25b5b','#4f8fbf','#8fae5a','#b07a5a','#5c7d99','#a3b8c9','#d4a9a0'];
+
+const nf = n => Math.round(n).toLocaleString('en-US');
+const money = n => nf(n) + ' ج.م';
+const pct = (a,b) => b ? (a/b*100) : 0;
+const pctTxt = (a,b) => (b ? (a/b*100).toFixed(1) : '0.0') + '%';
+const compact = n => n >= 1e6 ? (n/1e6).toFixed(2).replace(/\.00$/,'') + ' مليون'
+                  : n >= 1e3 ? Math.round(n/1e3) + ' ألف' : String(Math.round(n));
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function rowsNow(){
+  return D.cube.filter(r =>
+    (state.m==='all' || r[IX.m]===state.m) &&
+    (state.p==='all' || r[IX.p]===state.p) &&
+    (state.g==='all' || r[IX.g]===state.g) &&
+    (state.pay==='all' || r[IX.pay]===state.pay) &&
+    (state.cat==='all' || r[IX.cat]===state.cat) &&
+    (state.ct==='all' || r[IX.ct]===state.ct));
+}
+const sumBy = (rows, idx) => rows.reduce((a,r)=>a+r[idx],0);
+function groupBy(rows, idx){
+  const m = new Map();
+  rows.forEach(r => {
+    const k = r[idx];
+    const cur = m.get(k) || {label:k, orders:0, sales:0, eS:0, eN:0, aS:0, aN:0};
+    cur.orders += r[IX.o]; cur.sales += r[IX.s];
+    cur.eS += r[IX.eS]; cur.eN += r[IX.eN]; cur.aS += r[IX.aS]; cur.aN += r[IX.aN];
+    m.set(k, cur);
+  });
+  return [...m.values()];
+}
+
+/* ---------- chart primitives ---------- */
+function svgWrap(w,h,inner){ return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet">${inner}</svg>`; }
+
+function hbar(items, opts){
+  opts = opts || {};
+  const W = opts.w || 540, rowH = opts.rowH || 27, padT = 6;
+  const labelW = opts.labelW || Math.round(W*0.26);
+  const valW = opts.valW || Math.round(W*0.16);
+  const fsL = opts.fs || 12, fsV = (opts.fs || 12) - 0.5;
+  const H = padT*2 + Math.max(items.length,1)*rowH;
+  const max = Math.max(...items.map(i=>i.value), 1);
+  const areaW = W - labelW - valW - 14;
+  const x0 = W - labelW - 6;
+  let out = '';
+  items.forEach((it,i)=>{
+    const y = padT + i*rowH;
+    const w = Math.max(3, it.value/max*areaW);
+    out += `<text class="lbl" style="font-size:${fsL}px" x="${W-2}" y="${y+rowH/2+4}" text-anchor="end">${esc(it.label)}</text>`;
+    out += `<rect x="${x0-w}" y="${y+6}" width="${w}" height="${rowH-12}" rx="4" fill="${it.color || opts.color || '#12557f'}" opacity="${(0.5+0.5*(it.value/max)).toFixed(2)}"/>`;
+    out += `<text class="val" style="font-size:${fsV}px" x="${x0-w-7}" y="${y+rowH/2+4}" text-anchor="end">${esc(it.text || compact(it.value))}</text>`;
+  });
+  return svgWrap(W,H,out);
+}
+
+function statRow(label, val){
+  return `<div class="statrow"><span>${label}</span><b>${val}</b></div>`;
+}
+
+function arcPath(cx,cy,r1,r2,a1,a2){
+  const p = (r,a)=>[cx+r*Math.cos(a), cy+r*Math.sin(a)];
+  const [x1,y1]=p(r2,a1),[x2,y2]=p(r2,a2),[x3,y3]=p(r1,a2),[x4,y4]=p(r1,a1);
+  const large = (a2-a1) > Math.PI ? 1 : 0;
+  return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r2} ${r2} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L${x3.toFixed(2)} ${y3.toFixed(2)} A${r1} ${r1} 0 ${large} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+}
+function donut(items, centerTop, centerSub){
+  const W = 220, H = 196, cx = 108, cy = 98, r = 78, ir = 50;
+  const total = items.reduce((a,i)=>a+i.value,0) || 1;
+  let a = -Math.PI/2, out = '';
+  items.forEach((it,i)=>{
+    const a2 = a + (it.value/total)*Math.PI*2;
+    if (it.value > 0) out += `<path d="${arcPath(cx,cy,ir,r,a,Math.max(a2-0.012,a+0.001))}" fill="${it.color || PALETTE[i%PALETTE.length]}"/>`;
+    a = a2;
+  });
+  out += `<text x="${cx}" y="${cy-2}" text-anchor="middle" style="font-size:20px;font-weight:800;fill:#0e1a2b;direction:ltr">${esc(centerTop)}</text>`;
+  out += `<text x="${cx}" y="${cy+18}" text-anchor="middle" style="font-size:11px;fill:#66788d">${esc(centerSub)}</text>`;
+  return svgWrap(W,H,out);
+}
+function legendHTML(items, total){
+  return `<ul class="legend">` + items.map((it,i)=>`
+    <li><span class="dot" style="background:${it.color || PALETTE[i%PALETTE.length]}"></span>
+    <span class="nm">${esc(it.label)}</span>
+    <span class="vv">${esc(it.text || nf(it.value))}</span>
+    <span class="pc">${(it.value/total*100).toFixed(0)}%</span></li>`).join('') + `</ul>`;
+}
+
+function trendChart(){
+  const months = D.months;
+  const orders = months.map(m => sumBy(D.cube.filter(r=>r[IX.m]===m.key && matchesFilters(r)), IX.o));
+  const sales  = months.map(m => sumBy(D.cube.filter(r=>r[IX.m]===m.key && matchesFilters(r)), IX.s));
+  const W = 980, H = 300, pl = 58, pr = 74, pt = 16, pb = 42;
+  const plotW = W - pl - pr, plotH = H - pt - pb;
+  const maxO = Math.max(...orders, 1), maxS = Math.max(...sales, 1);
+  const step = plotW / months.length;
+  const bw = Math.min(46, step*0.42);
+  const yO = v => pt + plotH - (v/maxO)*plotH;
+  const yS = v => pt + plotH - (v/maxS)*plotH;
+  let out = '';
+  for (let g=0; g<=4; g++){
+    const y = pt + plotH*g/4;
+    out += `<line class="gridline" x1="${pl}" y1="${y}" x2="${pl+plotW}" y2="${y}"/>`;
+    out += `<text class="axis" x="${pl-8}" y="${y+4}" text-anchor="end">${compact(maxO*(1-g/4))}</text>`;
+    out += `<text class="axis" x="${pl+plotW+8}" y="${y+4}" text-anchor="start">${compact(maxS*(1-g/4))}</text>`;
+  }
+  months.forEach((m,i)=>{
+    const cx = pl + step*i + step/2;
+    const h = pt + plotH - yO(orders[i]);
+    out += `<rect x="${cx-bw/2}" y="${yO(orders[i])}" width="${bw}" height="${Math.max(h,0)}" rx="4" fill="#12557f" opacity=".88"/>`;
+    out += `<text class="val" x="${cx}" y="${yO(orders[i])-6}" text-anchor="middle">${orders[i]}</text>`;
+    out += `<text class="lbl" x="${cx}" y="${pt+plotH+20}" text-anchor="middle">${esc(m.label)}</text>`;
+  });
+  const pts = months.map((m,i)=>[pl + step*i + step/2, yS(sales[i])]);
+  out += `<polyline points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="#c9922f" stroke-width="2.5" stroke-linejoin="round"/>`;
+  pts.forEach(p => out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#fff" stroke="#c9922f" stroke-width="2.2"/>`);
+  return svgWrap(W,H,out);
+}
+function matchesFilters(r){
+  return (state.m==='all' || r[IX.m]===state.m) &&
+         (state.p==='all' || r[IX.p]===state.p) &&
+         (state.g==='all' || r[IX.g]===state.g) &&
+         (state.pay==='all' || r[IX.pay]===state.pay) &&
+         (state.cat==='all' || r[IX.cat]===state.cat) &&
+         (state.ct==='all' || r[IX.ct]===state.ct);
+}
+
+function statusBar(rows){
+  const items = groupBy(rows, IX.st).sort((a,b)=>b.orders-a.orders);
+  const total = items.reduce((a,i)=>a+i.orders,0) || 1;
+  const W = 540, H = 78;
+  let x = W, out = '';
+  const colors = {'تم التسليم':'#149a8f','فشل التسليم':'#c25b5b','مرتجع':'#c9922f','غير محدد':'#a3b8c9'};
+  items.forEach((it,i)=>{
+    const w = it.orders/total*(W-4);
+    x -= w;
+    out += `<rect x="${x.toFixed(1)}" y="14" width="${Math.max(w-2,0).toFixed(1)}" height="30" rx="6" fill="${colors[it.label] || PALETTE[i%PALETTE.length]}"/>`;
+  });
+  return svgWrap(W,H,out);
+}
+
+function daysChart(rows){
+  const eS = sumBy(rows, IX.eS), eN = sumBy(rows, IX.eN), aS = sumBy(rows, IX.aS), aN = sumBy(rows, IX.aN);
+  const exp = eN ? eS/eN : 0, act = aN ? aS/aN : 0;
+  const max = Math.max(exp, act, 1) * 1.25;
+  const W = 540, H = 168;
+  const barW = 300, x0 = W - 150;
+  const mk = (label, val, color, y) => {
+    const w = Math.max(4, val/max*barW);
+    return `<text class="lbl" x="${W-4}" y="${y+15}" text-anchor="end">${label}</text>` +
+           `<rect x="${x0-w}" y="${y}" width="${w}" height="26" rx="5" fill="${color}" opacity=".9"/>` +
+           `<text class="val" x="${x0-w-8}" y="${y+18}" text-anchor="end">${val.toFixed(1)} يوم</text>`;
+  };
+  let out = mk('المدة المتوقعة', exp, '#a3b8c9', 22) + mk('المدة الفعلية', act, '#12557f', 82);
+  out += `<text class="axis" x="${W-4}" y="152" text-anchor="end">متوسط أيام التسليم · ${nf(aN)} طلب له مدة فعلية</text>`;
+  return svgWrap(W,H,out);
+}
+
+/* ---------- render ---------- */
+function buildFilters(){
+  const host = document.getElementById('filters');
+  host.innerHTML = DIMS.map(d=>{
+    const items = groupBy(D.cube, d.i).sort((a,b)=>b.orders-a.orders);
+    const opts = items.map(it=>`<option value="${esc(it.label)}">${esc(it.label)} (${it.orders})</option>`).join('');
+    return `<div class="field"><label for="f-${d.k}">${d.label}</label>
+      <select id="f-${d.k}" data-k="${d.k}"><option value="all">الكل</option>${opts}</select></div>`;
+  }).join('') + `<button class="reset" id="reset">إعادة ضبط</button>`;
+  host.querySelectorAll('select').forEach(s=>{
+    s.value = state[s.dataset.k];
+    s.addEventListener('change', ()=>{ state[s.dataset.k] = s.value; render(); });
+  });
+  document.getElementById('reset').addEventListener('click', ()=>{
+    Object.keys(state).forEach(k=>state[k]='all');
+    host.querySelectorAll('select').forEach(s=>{ s.value='all'; });
+    render();
+  });
+}
+
+function renderKPIs(rows){
+  const o = sumBy(rows, IX.o), s = sumBy(rows, IX.s);
+  const delivered = sumBy(rows.filter(r=>r[IX.st]==='تم التسليم'), IX.o);
+  const failed = sumBy(rows.filter(r=>r[IX.st]==='فشل التسليم'), IX.o);
+  const ontime = sumBy(rows.filter(r=>r[IX.ot]==='فى الموعد'), IX.o);
+  const aS = sumBy(rows, IX.aS), aN = sumBy(rows, IX.aN);
+  const eS = sumBy(rows, IX.eS), eN = sumBy(rows, IX.eN);
+  const act = aN ? aS/aN : 0, exp = eN ? eS/eN : 0;
+  const cards = [
+    {l:'إجمالي المبيعات', v:money(s), n:`على ${nf(o)} طلب`, c:''},
+    {l:'عدد الطلبات', v:nf(o) + ' <span>طلب</span>', n:`متوسط ${money(o? s/o : 0)} للطلب`, c:'teal'},
+    {l:'متوسط قيمة الطلب', v:money(o? s/o : 0), n:'ASP', c:'teal'},
+    {l:'التسليم في الموعد', v:pctTxt(ontime,o), n:`${nf(ontime)} طلب في الموعد`, c:'gold'},
+    {l:'الطلبات المسلّمة', v:nf(delivered) + ' <span>طلب</span>', n:`${pctTxt(delivered,o)} من إجمالي الطلبات`, c:''},
+    {l:'متوسط مدة التسليم', v:act.toFixed(1) + ' <span>يوم</span>', n:`المتوقع ${exp.toFixed(1)} يوم`, c:'bad'}
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(c=>`
+    <div class="kpi ${c.c}"><div class="k-label">${c.l}</div>
+    <div class="k-value">${c.v}</div><div class="k-note">${c.n}</div></div>`).join('');
+}
+
+function render(){
+  const rows = rowsNow();
+  renderKPIs(rows);
+
+  document.getElementById('c-trend').innerHTML = trendChart();
+  const totO = sumBy(rows, IX.o), totS = sumBy(rows, IX.s);
+  const best = D.months.map(m=>({m, o:sumBy(D.cube.filter(r=>r[IX.m]===m.key && matchesFilters(r)), IX.o)})).sort((a,b)=>b.o-a.o)[0];
+  document.getElementById('i-trend').textContent = best && best.o ? `أعلى شهر في الطلبات: ${best.m.label} بـ ${best.o} طلب.` : 'لا توجد طلبات مطابقة للفلاتر.';
+
+  const plats = groupBy(rows, IX.p).sort((a,b)=>b.sales-a.sales);
+  document.getElementById('c-platform').innerHTML = hbar(plats.map(p=>({label:p.label, value:p.sales, text:money(p.sales)})), {color:'#12557f'});
+  document.getElementById('i-platform').textContent = plats.length ? `أعلى منصة: ${plats[0].label} بـ ${money(plats[0].sales)} (${pctTxt(plats[0].sales, totS)} من المبيعات).` : '—';
+
+  const govs = groupBy(rows, IX.g).sort((a,b)=>b.orders-a.orders);
+  document.getElementById('c-gov').innerHTML = hbar(govs.map(g=>({label:g.label, value:g.orders, text:g.orders + ' طلب'})), {color:'#149a8f', rowH:29});
+  document.getElementById('i-gov').textContent = govs.length ? `أعلى محافظة: ${govs[0].label} بـ ${govs[0].orders} طلب (${pctTxt(govs[0].orders, totO)}) — ${govs.length} محافظات.` : '—';
+
+  const cats = groupBy(rows, IX.cat).sort((a,b)=>b.sales-a.sales);
+  document.getElementById('c-cat').innerHTML = donut(cats.map(c=>({label:c.label, value:c.sales})), money(totS).replace(' ج.م',''), 'إجمالي المبيعات') + legendHTML(cats.map((c,i)=>({label:c.label, value:c.sales, text:compact(c.sales)})), totS||1);
+  document.getElementById('i-cat').textContent = cats.length ? `أعلى صنف: ${cats[0].label} بحصة ${pctTxt(cats[0].sales, totS)} من المبيعات.` : '—';
+
+  const pays = groupBy(rows, IX.pay).sort((a,b)=>b.orders-a.orders);
+  document.getElementById('c-pay').innerHTML =
+    donut(pays.map((p,i)=>({label:p.label, value:p.orders, color:PALETTE[i%PALETTE.length]})), nf(totO), 'إجمالي الطلبات')
+    + legendHTML(pays.map((p,i)=>({label:p.label, value:p.orders, text:p.orders + ' طلب', color:PALETTE[i%PALETTE.length]})), totO||1);
+  document.getElementById('i-pay').textContent = pays.length ? `الأكثر استخدامًا: ${pays[0].label} بنسبة ${pctTxt(pays[0].orders, totO)} من الطلبات.` : '—';
+
+  document.getElementById('c-status').innerHTML = statusBar(rows);
+  const stItems = groupBy(rows, IX.st).sort((a,b)=>b.orders-a.orders);
+  document.getElementById('s-status').innerHTML = stItems.map(it=>statRow(it.label, `${it.orders} · ${pctTxt(it.orders, totO)}`)).join('');
+  const del = sumBy(rows.filter(r=>r[IX.st]==='تم التسليم'), IX.o);
+  const failedN = sumBy(rows.filter(r=>r[IX.st]==='فشل التسليم'), IX.o);
+  const retN = sumBy(rows.filter(r=>r[IX.st]==='مرتجع'), IX.o);
+  const noneN = sumBy(rows.filter(r=>r[IX.st]==='غير محدد'), IX.o);
+  document.getElementById('i-status').textContent = `${nf(totO-del)} طلب خارج التسليم الناجح (${pctTxt(totO-del, totO)}): ${failedN} فشل تسليم، ${retN} مرتجع، ${noneN} بدون حالة.`;
+
+  const ontime = sumBy(rows.filter(r=>r[IX.ot]==='فى الموعد'), IX.o);
+  const late = totO - ontime;
+  document.getElementById('c-ontime').innerHTML =
+    donut([{label:'في الموعد', value:ontime, color:'#149a8f'},{label:'متأخر', value:late, color:'#c9922f'}], pctTxt(ontime, totO), 'في الموعد')
+    + legendHTML([{label:'في الموعد', value:ontime, color:'#149a8f'},{label:'متأخر', value:late, color:'#c9922f'}], totO||1);
+  document.getElementById('i-ontime').textContent = `${nf(ontime)} طلب في الموعد مقابل ${nf(late)} متأخر.`;
+
+  const aSx = sumBy(rows, IX.aS), aNx = sumBy(rows, IX.aN), eSx = sumBy(rows, IX.eS), eNx = sumBy(rows, IX.eN);
+  const actAvg = aNx ? aSx/aNx : 0, expAvg = eNx ? eSx/eNx : 0;
+  const ontimeEarly = sumBy(rows.filter(r=>r[IX.ot]==='فى الموعد'), IX.o);
+  document.getElementById('c-days').innerHTML = daysChart(rows);
+  const lateCnt = totO - ontimeEarly;
+  document.getElementById('s-days').innerHTML =
+    statRow('طلبات وصلت في الموعد', `${nf(ontimeEarly)} · ${pctTxt(ontimeEarly, totO)}`) +
+    statRow('طلبات تأخرت', `${nf(lateCnt)} · ${pctTxt(lateCnt, totO)}`) +
+    statRow('متوسط المدة مقابل المتوقع', `${(actAvg - expAvg).toFixed(1)} يوم`);
+  const aS = sumBy(rows, IX.aS), aN = sumBy(rows, IX.aN), eS = sumBy(rows, IX.eS), eN = sumBy(rows, IX.eN);
+  const gap = (aN? aS/aN:0) - (eN? eS/eN:0);
+  document.getElementById('i-days').textContent = gap < 0 ? `التسليم الفعلي أسرع من المتوقع بـ ${Math.abs(gap).toFixed(1)} يوم في المتوسط.` : `التسليم الفعلي أبطأ من المتوقع بـ ${gap.toFixed(1)} يوم في المتوسط.`;
+
+  const colorAll = groupBy(rows, IX.color).sort((a,b)=>b.orders-a.orders);
+  const colors = colorAll.slice(0,7);
+  document.getElementById('c-color').innerHTML = hbar(colors.map(c=>({label:c.label, value:c.orders, text:c.orders + ' طلب'})), {color:'#c9922f', rowH:28});
+  document.getElementById('s-color').innerHTML =
+    statRow('عدد الألوان المطلوبة', nf(colorAll.length)) +
+    statRow('أكثر لون طلبًا', colors.length ? `${colors[0].label} <bdi>${pctTxt(colors[0].orders, totO)}</bdi>` : '—') +
+    statRow('بدون لون محدد', nf((colorAll.find(c=>c.label==='غير محدد')||{orders:0}).orders) + ' طلب');
+  document.getElementById('i-color').textContent = colors.length ? `اللون الأكثر طلبًا: ${colors[0].label} بـ ${colors[0].orders} طلب.` : '—';
+
+  const cts = groupBy(rows, IX.ct).sort((a,b)=>b.orders-a.orders);
+  const parties = groupBy(rows, IX.party).sort((a,b)=>b.orders-a.orders);
+  document.getElementById('c-ctype').innerHTML =
+    `<div class="donut-wrap">`
+      + donut(cts.map((c,i)=>({label:c.label, value:c.orders, color:PALETTE[i%PALETTE.length]})), nf(totO), 'إجمالي الطلبات')
+      + legendHTML(cts.map((c,i)=>({label:c.label, value:c.orders, text:c.orders + ' طلب', color:PALETTE[i%PALETTE.length]})), totO||1)
+    + `</div>`
+    + `<div style="margin-top:10px">`
+      + `<div class="cap" style="margin-bottom:4px">الجهة المنفذة للتسليم</div>`
+      + hbar(parties.map(p=>({label:p.label, value:p.orders, text:p.orders + ' طلب'})), {w:540, rowH:26, color:'#12557f'})
+    + `</div>`;
+  document.getElementById('i-ctype').textContent = cts.length ? `أغلب الطلبات من ${cts[0].label} (${pctTxt(cts[0].orders, totO)}).` : '—';
+}
+
+document.getElementById('period').textContent = `${D.meta.from} – ${D.meta.to}`;
+document.getElementById('foot').textContent = `${D.meta.orders} طلب · ${D.meta.customers} عميل · بيانات مجمّعة بلا أسماء أو عناوين · تحديث ${D.meta.generated}`;
+buildFilters();
+render();
+</script>
+</body>
+</html>
